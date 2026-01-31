@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>?</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Startbutton */
+    #start {
+      padding: 20px 60px;
+      font-size: 30px;
+      font-weight: bold;
+      color: black;
+      background: linear-gradient(45deg, #ff00ff, #8000ff);
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 2;
+    }
+
+    #start:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff00ff;
+    }
+
+    /* Fake-Download */
+    #loading {
+      position: absolute;
+      inset: 0;
+      background: black;
+      color: white;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+    }
+
+    #filename {
+      margin-bottom: 15px;
+      font-size: 18px;
+      opacity: 0.85;
+    }
+
+    #progressContainer {
+      width: 60%;
+      height: 18px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff00ff, #8000ff);
+    }
+
+    /* Video */
+    #video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      transition: width 2s ease-in-out, height 2s ease-in-out;
+      display: none;
+    }
+
+    #video.fullscreen {
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="start">TRUST ME ?</button>
+
+  <!-- Fake Download Screen -->
+  <div id="loading">
+    <div id="filename">System_Patch_11-24.pkg</div>
+    <div>Downloading…</div>
+    <div id="progressContainer">
+      <div id="progress"></div>
+    </div>
+  </div>
+
+  <!-- Video -->
+  <video id="video" loop>
+    <source src="SnapTik.Net_7566415654966889761.mp4" type="video/mp4">
+  </video>
+
+  <script>
+    const start = document.getElementById("start");
+    const loading = document.getElementById("loading");
+    const progress = document.getElementById("progress");
+    const video = document.getElementById("video");
+
+    start.addEventListener("click", () => {
+      start.style.display = "none";
+      loading.style.display = "flex";
+
+      let p = 0;
+      const fakeDownload = setInterval(() => {
+        p++;
+        progress.style.width = p + "%";
+
+        if (p >= 100) {
+          clearInterval(fakeDownload);
+          loading.style.display = "none";
+
+          video.style.display = "block";
+          setTimeout(() => video.classList.add("fullscreen"), 50);
+          video.play();
+
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          }
+        }
+      }, 20); // ≈ 2.5 Sekunden
+    });
+
+    // Schließen erschweren
+    window.onbeforeunload = e => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" || e.key === "F11") {
+        e.preventDefault();
+        alert("Aktion nicht erlaubt.");
+      }
+    });
+  </script>
+
+</body>
+</html>
